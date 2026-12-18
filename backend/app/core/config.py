@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Self
 
-from pydantic import Field, SecretStr, field_validator, model_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -25,8 +25,8 @@ class LogLevel(StrEnum):
 
 
 class Settings(BaseSettings):
-    app_name: str = Field(min_length=1)
-    app_version: str = Field(min_length=1)
+    app_name: str = Field(min_length=1, default="My App")
+    app_version: str = Field(min_length=1, default="1.0.0")
     app_env: Environment = Environment.DEVELOPMENT
 
     debug: bool = False
@@ -34,8 +34,6 @@ class Settings(BaseSettings):
     api_host: str = Field(min_length=1, default="127.0.0.1")
     api_port: int = Field(default=8000, ge=1, le=65535)
     api_v1_prefix: str = "/api/v1"
-
-    database_url: SecretStr
 
     log_level: LogLevel = LogLevel.INFO
 
