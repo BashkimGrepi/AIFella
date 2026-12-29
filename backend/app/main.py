@@ -29,6 +29,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.settings = settings
     application.state.is_ready = False
 
+    application.state.engine = None
+    application.state.session_factory = None
+
     return application
 
 
